@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Gael Panel Script</title>
+
+<style>
+body{
+    margin:0;
+    background:#0a0a0a;
+    font-family:Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+
+.panel{
+    width:450px;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    background:#111;
+    animation: rgb 6s linear infinite;
+}
+
+@keyframes rgb{
+    0%{box-shadow:0 0 25px red;}
+    25%{box-shadow:0 0 25px yellow;}
+    50%{box-shadow:0 0 25px lime;}
+    75%{box-shadow:0 0 25px cyan;}
+    100%{box-shadow:0 0 25px magenta;}
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:12px;
+    background:cyan;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+button:hover{
+    background:white;
+}
+
+#scriptBox{
+    margin-top:15px;
+    background:black;
+    padding:15px;
+    border-radius:12px;
+    font-size:11px;
+    text-align:left;
+    max-height:250px;
+    overflow:auto;
+    white-space:pre-wrap;
+}
+</style>
+</head>
+<body>
+
+<div class="panel">
+    <h2>Gael Panel 💸</h2>
+
+    <button onclick="copyScript()">📋 Copiar Script</button>
+
+    <div id="scriptBox">
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+-- Eliminar si ya existe
+local old = player:WaitForChild("PlayerGui"):FindFirstChild("GaelUI")
+if old then
+old:Destroy()
+end
+
+-- Crear GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "GaelUI"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.Parent = player:WaitForChild("PlayerGui")
+
+-- Fondo oscuro suave
+local bg = Instance.new("Frame")
+bg.Size = UDim2.new(1,0,1,0)
+bg.BackgroundColor3 = Color3.fromRGB(0,0,0)
+bg.BackgroundTransparency = 0.35
+bg.Parent = gui
+
+-- Panel principal
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0,450,0,300)
+frame.AnchorPoint = Vector2.new(0.5,0.5)
+frame.Position = UDim2.new(0.5,0,0.5,0)
+frame.BackgroundColor3 = Color3.fromRGB(20,60,120)
+frame.BorderSizePixel = 0
+frame.Parent = bg
+
+frame.Active = true
+frame.Draggable = true
+    </div>
+
+</div>
+
+<script>
+function copyScript(){
+    let text = document.getElementById("scriptBox").innerText;
+    navigator.clipboard.writeText(text);
+    alert("Script copiado ✅");
+}
+</script>
+
+</body>
+</html>
